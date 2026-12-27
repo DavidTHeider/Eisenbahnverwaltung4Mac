@@ -1,0 +1,42 @@
+[package]
+name = "eisenbahn-bridge"
+description = "Schmale C-Brücke zwischen dem Rust-Kern und der Swift-Oberfläche."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "eisenbahn_bridge"
+# `staticlib` is what the Swift package links, `rlib` is what the tests use.
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+eisenbahn-core = { workspace = true }
+eisenbahn-api = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt", "env-filter", "registry"] }
+tracing-oslog = "0.3.0"
+
+[dev-dependencies]
+cargo_metadata = "0.23.1"
+
+# Same rules as the workspace, except that this crate has exactly one module
+# that crosses the C boundary. `forbid` cannot be relaxed further down, `deny`
+# can — and `tests/ffi_only.rs` keeps it at that one file.
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "warn"
+string_add = "deny"
+
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"

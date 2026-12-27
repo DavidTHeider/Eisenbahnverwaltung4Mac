@@ -1,0 +1,52 @@
+[workspace]
+members = ["crates/eisenbahn-core", "crates/eisenbahn-api", "crates/eisenbahn-bridge"]
+resolver = "2"
+
+[workspace.package]
+version = "1.6.0"
+edition = "2021"
+rust-version = "1.101"
+license = "MIT"
+repository = "https://github.com/DavidTHeider/Eisenbahnverwaltung4Mac"
+
+[workspace.dependencies]
+eisenbahn-core = { path = "crates/eisenbahn-core" }
+eisenbahn-api = { path = "crates/eisenbahn-api" }
+
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tracing = "0.1.45"
+
+# Lints that keep the production path free of panics. Tests opt out explicitly.
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+indexing_slicing = "warn"
+# String concatenation into SQL is the single most dangerous pattern here.
+string_add = "deny"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+# Release profile tuned for Z-1 (bundle size) without sacrificing Z-2 (speed).
+# Tests measure the search budget from Z-2. An unoptimised build compiles the
+# embedded SQLite without optimisation too and is roughly fifteen times slower,
+# so the number would say nothing about the application that ships.
+[profile.test]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+# Unwinding, not aborting: the bridge catches a panic at the C boundary and
+# turns it into a message. An abort would take unsaved input down with it.
+panic = "unwind"
+strip = true

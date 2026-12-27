@@ -1,0 +1,18 @@
+[package]
+name = "eisenbahn-api"
+description = "Die Verteilung der Befehle — geteilt von Oberfläche und lokaler Schnittstelle."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+eisenbahn-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[lints]
+workspace = true

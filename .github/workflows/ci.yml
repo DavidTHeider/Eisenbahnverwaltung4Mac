@@ -1,0 +1,49 @@
+name: Prüfung
+
+# Dasselbe Tor wie auf dem eigenen Mac: `just check`, dazu Bau, Größe und Tempo.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pruefung-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  mac:
+    name: Mac mit Apple-Chip
+    # In einem nicht öffentlichen Repository kosten Läufe auf einem Mac Geld;
+    # dort startet man sie von Hand.
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Werkzeuge
+        run: |
+          brew install --quiet just cargo-deny
+          rustup show active-toolchain || rustup toolchain install
+          swift --version
+
+      - name: Prüfen
+        run: just check
+
+      - name: Bauen
+        run: just dmg
+
+      - name: Größe
+        run: just size
+
+      # Ein geteilter Rechner misst nicht genau: Die Grenzen sind hier vierfach.
+      # Gemessen wird auf einem ruhigen Mac mit `just bench`.
+      - name: Tempo der Datenzugriffe
+        run: cargo bench -p eisenbahn-core --bench performance

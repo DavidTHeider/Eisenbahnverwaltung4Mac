@@ -1,0 +1,256 @@
+{
+  "hinweis": [
+    "Gemeinsame Prüfvektoren für die Gleisgeometrie (#496, Nachlese).",
+    "",
+    "Dieselbe Rechnung steht zweimal im Programm: im Kern (services/gleis.rs)",
+    "und in der Zeichenfläche (ui/src/lib/gleisbild.ts). Sie muss dort stehen,",
+    "denn der Kern speichert nur den Anfang jedes Stücks, und die Zeichnung",
+    "braucht den Endpunkt — eine zweite Spalte dafür wären zwei Wahrheiten.",
+    "",
+    "Zwei Rechnungen laufen aber auseinander, sobald jemand eine davon ändert,",
+    "und niemand sieht es: Die Zeichnung sähe richtig aus, der SVG-Export",
+    "anders. Diese Datei hält beide Seiten gegen dieselben Zahlen.",
+    "",
+    "Geprüft wird von crates/eisenbahn-core/src/services/plan_austausch.rs",
+    "(Rumpf `pruefvektoren`) und von ui/src/lib/gleisbild.test.ts.",
+    "",
+    "`ende` ist die Lage aus `gleis::ende`; `pfad` ist der SVG-Pfad, den beide",
+    "Seiten für dieses Stück schreiben — Zeichen für Zeichen derselbe."
+  ],
+  "vektoren": [
+    {
+      "name": "Gerade im Ursprung nach Osten",
+      "anfang": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "bauform": {
+        "Gerade": {
+          "laenge_mm": 188.0
+        }
+      },
+      "ende": {
+        "x_mm": 188.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "pfad": "M 0 0 L 188 0"
+    },
+    {
+      "name": "Gerade nach Norden, versetzt",
+      "anfang": {
+        "x_mm": 100.0,
+        "y_mm": 50.0,
+        "richtung_grad": 90.0
+      },
+      "bauform": {
+        "Gerade": {
+          "laenge_mm": 188.0
+        }
+      },
+      "ende": {
+        "x_mm": 100.0,
+        "y_mm": 238.0,
+        "richtung_grad": 90.0
+      },
+      "pfad": "M 100 -50 L 100 -238"
+    },
+    {
+      "name": "Bogen R2 nach links",
+      "anfang": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "bauform": {
+        "Bogen": {
+          "radius_mm": 437.5,
+          "winkel_grad": 30.0
+        }
+      },
+      "ende": {
+        "x_mm": 218.75,
+        "y_mm": 58.613885844,
+        "richtung_grad": 30.0
+      },
+      "pfad": "M 0 0 A 437.5 437.5 0 0 0 218.75 -58.614"
+    },
+    {
+      "name": "Bogen R2 nach rechts — der Winkel läuft unter null",
+      "anfang": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "bauform": {
+        "Bogen": {
+          "radius_mm": 437.5,
+          "winkel_grad": -30.0
+        }
+      },
+      "ende": {
+        "x_mm": 218.75,
+        "y_mm": -58.613885844,
+        "richtung_grad": 330.0
+      },
+      "pfad": "M 0 0 A 437.5 437.5 0 0 1 218.75 58.614"
+    },
+    {
+      "name": "Bogen über 270 Grad — der große Bogen, rückwärts liegend",
+      "anfang": {
+        "x_mm": 250.0,
+        "y_mm": -80.0,
+        "richtung_grad": 200.0
+      },
+      "bauform": {
+        "Bogen": {
+          "radius_mm": 360.0,
+          "winkel_grad": 270.0
+        }
+      },
+      "ende": {
+        "x_mm": 711.41659508,
+        "y_mm": -295.162091886,
+        "richtung_grad": 110.0
+      },
+      "pfad": "M 250 80 A 360 360 0 1 0 711.417 295.162"
+    },
+    {
+      "name": "Bogen über 270 Grad nach rechts",
+      "anfang": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "bauform": {
+        "Bogen": {
+          "radius_mm": 360.0,
+          "winkel_grad": -270.0
+        }
+      },
+      "ende": {
+        "x_mm": -360.0,
+        "y_mm": -360.0,
+        "richtung_grad": 90.0
+      },
+      "pfad": "M 0 0 A 360 360 0 1 1 -360 360"
+    },
+    {
+      "name": "Weiche — Stammgleis und Abzweig in einem Pfad",
+      "anfang": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "bauform": {
+        "Weiche": {
+          "laenge_mm": 200.0,
+          "radius_mm": 900.0,
+          "winkel_grad": 15.0
+        }
+      },
+      "ende": {
+        "x_mm": 200.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "pfad": "M 0 0 L 200 0 M 0 0 A 900 900 0 0 0 232.937 -30.667"
+    },
+    {
+      "name": "Weiche nach rechts, schräg liegend",
+      "anfang": {
+        "x_mm": -40.0,
+        "y_mm": 25.0,
+        "richtung_grad": 135.0
+      },
+      "bauform": {
+        "Weiche": {
+          "laenge_mm": 200.0,
+          "radius_mm": 900.0,
+          "winkel_grad": -15.0
+        }
+      },
+      "ende": {
+        "x_mm": -181.421356237,
+        "y_mm": 166.421356237,
+        "richtung_grad": 135.0
+      },
+      "pfad": "M -40 -25 L -181.421 -166.421 M -40 -25 A 900 900 0 0 1 -183.027 -211.396"
+    },
+    {
+      "name": "Kreuzung — zeichnet sich wie eine Gerade",
+      "anfang": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "richtung_grad": 45.0
+      },
+      "bauform": {
+        "Kreuzung": {
+          "laenge_mm": 188.0
+        }
+      },
+      "ende": {
+        "x_mm": 132.936074863,
+        "y_mm": 132.936074863,
+        "richtung_grad": 45.0
+      },
+      "pfad": "M 0 0 L 132.936 -132.936"
+    },
+    {
+      "name": "Prellbock — ein Querstrich, und das Ende ist der Anfang",
+      "anfang": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "bauform": "Prellbock",
+      "ende": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "pfad": "M 0 -10 L 0 10"
+    },
+    {
+      "name": "Flexgleis — der Winkel folgt aus Länge und Radius",
+      "anfang": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "richtung_grad": 0.0
+      },
+      "bauform": {
+        "Flex": {
+          "laenge_mm": 900.0,
+          "radius_mm": 1200.0
+        }
+      },
+      "ende": {
+        "x_mm": 817.966512028,
+        "y_mm": 321.973357351,
+        "richtung_grad": 42.971834635
+      },
+      "pfad": "M 0 0 A 1200 1200 0 0 0 817.967 -321.973"
+    },
+    {
+      "name": "Flexgleis ohne Radius — dann ist es eine Gerade",
+      "anfang": {
+        "x_mm": 10.0,
+        "y_mm": -10.0,
+        "richtung_grad": 30.0
+      },
+      "bauform": {
+        "Flex": {
+          "laenge_mm": 500.0,
+          "radius_mm": 0.0
+        }
+      },
+      "ende": {
+        "x_mm": 443.012701892,
+        "y_mm": 240.0,
+        "richtung_grad": 30.0
+      },
+      "pfad": "M 10 10 L 443.013 -240"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+module CEisenbahn {
+    header "../../../crates/eisenbahn-bridge/include/eisenbahn.h"
+    export *
+}

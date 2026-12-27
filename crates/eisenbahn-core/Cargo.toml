@@ -1,0 +1,73 @@
+[package]
+name = "eisenbahn-core"
+description = "Fachlogik der Eisenbahnverwaltung: Domäne, Services, Persistenz. Frei von jeder Oberfläche."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+calamine = { version = "0.41.0", default-features = false }
+csv = "1.4.0"
+# Der zweite Faktor (#362). Drei kleine Kisten von RustCrypto statt
+# handgeschriebener Kryptographie: HMAC-SHA1 verlangt RFC 6238, SHA-256 sichert
+# die Wiederherstellungscodes. Alle drei sind `no_std`, ohne weitere
+# Abhängigkeiten, unter MIT/Apache-2.0 — und sie bringen nichts mit, was eine
+# Verbindung öffnen könnte (`tests/network.rs`).
+#
+# Selbst zu schreiben wäre die schlechtere Wahl: eine Zeitschranke im Vergleich
+# oder ein Randfall in der Blockauffüllung fällt in keinem Test auf und macht
+# den zweiten Faktor still wertlos.
+hmac = { version = "0.13", default-features = false }
+sha1 = { version = "0.11", default-features = false }
+sha2 = { version = "0.11", default-features = false }
+# Zufall für Geheimnis und Wiederherstellungscodes. Nimmt den des Betriebssystems
+# und bringt sonst nichts mit.
+getrandom = "0.4"
+# Verschlüsselte Sicherungen (#374). Eine Sicherung ist das, was das Haus
+# verlässt — auf einem Stick, in einer Wolke, auf der Platte eines Bekannten.
+#
+# Dieselbe Quelle wie beim zweiten Faktor: RustCrypto, `no_std`-fähig,
+# ohne Netzwerkfähigkeit, unter MIT/Apache-2.0.
+aes-gcm = { version = "0.11", default-features = false, features = ["aes", "alloc"] }
+argon2 = { version = "0.6", default-features = false, features = ["alloc", "password-hash"] }
+# SQLCipher als Grundlage: damit lässt sich die Sammlung selbst verschließen
+# (#400). OpenSSL kommt ausschließlich als Kryptobaustein darunter mit;
+# `eisenbahn-bridge/tests/network.rs` hält fest, dass es dabei bleibt.
+rusqlite = { version = "0.44.0", default-features = false, features = ["bundled-sqlcipher-vendored-openssl", "functions"] }
+rust_xlsxwriter = { version = "0.107.0", default-features = false }
+serde = { workspace = true }
+serde_json.workspace = true
+tracing.workspace = true
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+
+# Nur, was die Tests **zusätzlich** brauchen (#507).
+#
+# `serde_json` und `zip` standen hier bis 1.5.0 ein zweites Mal, obwohl beide
+# schon oben stehen — und was in `[dependencies]` steht, steht Tests und
+# Benchmarks ohnehin zur Verfügung.
+#
+# Bei `serde_json` war die zweite Zeile wörtlich dieselbe. Bei `zip` trug sie
+# das Merkmal `deflate` zusätzlich, und das sieht nach einem Unterschied aus:
+# `deflate` zieht `deflate-zopfli` und `deflate-flate2-zlib-rs` nach sich.
+# Nachgemessen ist es keiner. `calamine` und `rust_xlsxwriter` verlangen `zip`
+# beide mit genau diesem `deflate`, und zwar als **gewöhnliche** Abhängigkeit —
+# zopfli und zlib-rs liegen also ohnehin im ausgelieferten Baum. Vor und nach
+# dem Streichen löst `cargo metadata` `zip` mit denselben fünf Merkmalen auf
+# und zählt dieselben 115 transitiven Pakete.
+#
+# Was hier steht, muss also wirklich nur hier stehen. `tests/manifest.rs` hält
+# das fest.
+[dev-dependencies]
+cargo_metadata = "0.23.1"
+
+[lints]
+workspace = true
+
+# No harness: the budgets from Z-2 are a pass/fail gate with an exit code, not a
+# statistics report. See the module note in the benchmark for why not criterion.
+[[bench]]
+name = "performance"
+harness = false

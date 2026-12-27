@@ -1,0 +1,25 @@
+name: Sicherheit
+
+# Eine Schwachstelle in einem fremden Baustein entsteht ohne unser Zutun.
+# Deshalb jede Woche, auch wenn niemand etwas ändert.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bausteine:
+    name: Schwachstellen, Lizenzen, Herkunft
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: cargo-deny
+        run: |
+          brew install --quiet cargo-deny
+          cargo deny check -D warnings

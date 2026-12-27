@@ -1,0 +1,26 @@
+.DS_Store
+
+# --- Gebautes ---
+target/
+macos/.build/
+
+# --- Laufzeitdaten (nie im Repo) ---
+# Eine Sammlung liegt im Datenordner des Benutzers. Richtet jemand
+# `EISENBAHN_DATA_DIR` auf das Repository, ist es eine echte Sammlung und
+# gehört erst recht nicht hierher.
+data/
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# --- Schlüssel und Zertifikate ---
+*.p12
+*.p8
+*.cer
+*.certSigningRequest
+
+# Umgebungen von Werkzeugen. Ein Muster statt einer Namensliste: einmal
+# versehentlich eingecheckt waren es 16 549 Dateien und 320 MB.
+*venv/
+node_modules

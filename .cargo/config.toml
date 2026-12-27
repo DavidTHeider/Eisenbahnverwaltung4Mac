@@ -1,0 +1,4 @@
+# One floor for everything that ends up in the application: Rust, the C parts
+# (SQLCipher, OpenSSL) and Swift. `macos/Package.swift` names the same version.
+[env]
+MACOSX_DEPLOYMENT_TARGET = "15.0"

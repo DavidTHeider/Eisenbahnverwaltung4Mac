@@ -1,0 +1,63 @@
+# Prüfregeln für `cargo deny` (Z-9): Schwachstellen, Lizenzen, Mehrfach-Einbindungen.
+#
+# Ausgeführt mit `just deny`, in `just check` eingehängt und in der CI ein Gate.
+# Jede Ausnahme unten steht mit Begründung und Nachprüfbedingung dort.
+
+[graph]
+# Ausgeliefert wird ausschließlich für Macs mit Apple-Prozessor. Was nur auf
+# anderen Systemen übersetzt würde, landet in keinem Paket dieses Projekts.
+# `crates/eisenbahn-bridge/tests/network.rs` hält diese Liste gegen die Ziele,
+# die es selbst prüft.
+targets = ["aarch64-apple-darwin"]
+
+[advisories]
+version = 2
+ignore = []
+
+[licenses]
+version = 2
+# Erlaubt sind ausschließlich freizügige Lizenzen ohne Copyleft und ohne
+# Pflichten, die über den Hinweis auf Urheber und Lizenztext hinausgehen. Eine
+# Anwendung, die als fertige Datei weitergegeben wird, kann die Auflagen von
+# GPL, AGPL oder LGPL nicht erfüllen, ohne den Auslieferungsweg umzubauen.
+allow = [
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "MIT",
+    "MIT-0",
+    "Unicode-3.0",
+    "Zlib",
+]
+# SQLCipher und SQLite. Der „Segen" von SQLite ist ein Verzicht auf alle Rechte,
+# die WTFPL (LibTomCrypt) erlaubt alles; beide verlangen nichts.
+exceptions = [
+    { crate = "sqlcipher-src", allow = ["blessing", "WTFPL"] },
+]
+
+[bans]
+# Zwei Fassungen derselben Kiste bedeuten zweimal denselben Code im Bundle
+# (Z-1) und zwei Stellen, an denen dieselbe Schwachstelle gepatcht werden muss.
+multiple-versions = "deny"
+# Eine Abhängigkeit ohne Versionsangabe nimmt beim nächsten Auflösen still eine
+# andere Fassung. Die Kisten dieses Arbeitsbereichs sind davon ausgenommen: sie
+# liegen im selben Repository und werden über `path` eingebunden, es gibt also
+# gar keine Registry-Fassung, die wechseln könnte.
+wildcards = "deny"
+allow-wildcard-paths = true
+# Testabhängigkeiten landen in keinem Artefakt. Sie hier mitzuzählen hieße,
+# Dubletten zu verwalten, die den Nutzer nie erreichen.
+multiple-versions-include-dev = false
+
+skip = [
+    { crate = "syn@2", reason = "Nur Bauzeit: zeroize_derive hängt noch an syn 2. Im fertigen Programm steht keine der beiden Fassungen." },
+]
+
+[sources]
+# Abhängigkeiten kommen ausschließlich von crates.io. Eine Git-Abhängigkeit
+# wäre eine Quelle ohne veröffentlichte Version, ohne Prüfsumme im Index und
+# ohne Meldeweg für Schwachstellen.
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

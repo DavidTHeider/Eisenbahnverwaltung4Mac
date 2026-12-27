@@ -1,0 +1,7 @@
+# Erzeugte Dateien wie docs/Fehlercodes.md werden Byte für Byte verglichen.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.icns binary
+*.mp4 binary

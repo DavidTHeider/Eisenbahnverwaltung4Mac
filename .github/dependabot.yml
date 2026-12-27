@@ -1,0 +1,24 @@
+# Eine Schwachstelle entsteht ohne Zutun und fällt sonst erst auf, wenn jemand
+# zufällig baut.
+version: 2
+
+updates:
+  - package-ecosystem: cargo
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    # Gruppiert, sonst sind es dreißig einzelne Vorschläge, und die liest
+    # niemand mehr. Sicherheitsrelevantes bleibt einzeln.
+    groups:
+      kleinkram:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "chore"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "ci"

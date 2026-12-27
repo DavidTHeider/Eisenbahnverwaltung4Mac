@@ -69,7 +69,7 @@ sucht die Markierungen in jedem Byte (`eisenbahn-core/tests/diagnostics_privacy.
 
 - **Signiert und von Apple beglaubigt.** macOS prüft beim Öffnen, dass es unverändert
   ist. Es läuft mit der gehärteten Laufzeit und ohne Sonderrechte.
-- **Fremde Bausteine** werden bei jeder Änderung und jede Woche auf bekannte
+- **Fremde Bausteine** werden bei jeder Änderung und vor jeder Fassung auf bekannte
   Schwachstellen, Lizenzen und Herkunft geprüft (`deny.toml`). Welche darin stecken,
   zeigt *Über die Eisenbahnverwaltung*. Die Oberfläche benutzt nur, was macOS
   mitbringt.

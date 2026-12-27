@@ -2,8 +2,8 @@
 
 ## Einrichten
 
-Ein Mac mit Apple-Chip, Xcode 26 oder neuer und [Rust](https://rustup.rs); die
-Rust-Fassung steht in `rust-toolchain.toml` und wird von selbst geholt.
+Ein Mac mit Apple-Chip, Xcode 26 oder neuer und [Rust](https://rustup.rs) in der
+neuesten stabilen Fassung; `rustup update stable` bringt eine ältere auf den Stand.
 
 ```bash
 brew install just
@@ -62,10 +62,11 @@ der [Tabelle der Datenstände](Architektur.md#4-daten-und-dateien).
 
 ## Was die Bauinfrastruktur tut
 
-`.github/workflows/ci.yml` führt auf einem Mac mit Apple-Chip `just check`, den Bau, die
-Größenprüfung und die Datenzugriffsmessung aus. `sicherheit.yml` prüft jede Woche die
-fremden Bausteine. Dort liegen keine Schlüssel: Signiert wird nur auf einem Mac von
-Hand.
+Von selbst nichts: Das Tor ist `just check` auf dem eigenen Mac. Von Hand lassen sich
+auf GitHub zwei Abläufe starten. `ci.yml` führt auf einem Mac mit Apple-Chip
+`just check`, den Bau, die Größenprüfung und die Datenzugriffsmessung aus,
+`sicherheit.yml` prüft die fremden Bausteine. Dort liegen keine Schlüssel: Signiert
+wird nur auf einem Mac.
 
 ## Ausliefern
 

@@ -1,10 +1,8 @@
 name: Prüfung
 
 # Dasselbe Tor wie auf dem eigenen Mac: `just check`, dazu Bau, Größe und Tempo.
+# Startet nur von Hand. Verbindlich ist der Lauf auf dem eigenen Mac.
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
 
 concurrency:
@@ -20,9 +18,6 @@ env:
 jobs:
   mac:
     name: Mac mit Apple-Chip
-    # In einem nicht öffentlichen Repository kosten Läufe auf einem Mac Geld;
-    # dort startet man sie von Hand.
-    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
     runs-on: macos-26
     timeout-minutes: 60
     steps:
@@ -31,7 +26,8 @@ jobs:
       - name: Werkzeuge
         run: |
           brew install --quiet just cargo-deny
-          rustup show active-toolchain || rustup toolchain install
+          # „stable“ ist vorinstalliert, aber nicht immer die neueste Fassung.
+          rustup toolchain install stable --component rustfmt,clippy --no-self-update
           swift --version
 
       - name: Prüfen
